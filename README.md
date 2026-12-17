@@ -78,11 +78,6 @@ A avaliação de teste é executada uma única vez. Na primeira execução ela �
 
 `src/00_coleta.py` consulta as APIs do SICONFI e do IBGE para o período 2000–2026 e grava em `dados/coleta/`. Ele não é executado pelo `run_pipeline.py` e não alimenta o modelo, que usa a base já fechada em `dados/bruto/`. Use-o para inspecionar a disponibilidade dos anos antes de ampliar a janela do modelo. Ele depende de rede e ainda não foi validado contra as APIs em todos os anos.
 
-## Decisões pendentes da equipe
-
-- [ ] Unidade monetária da previsão (o pipeline usa reais de 2025).
-- [ ] Exercício futuro a estimar (o site mostra 2026, marcado como experimental).
-
 ## Limitações
 
 - A série tem apenas quatro exercícios (2022 a 2025), e o treino usa só 2023 e 2024.
@@ -90,12 +85,6 @@ A avaliação de teste é executada uma única vez. Na primeira execução ela �
 - Os resultados dependem da classificação contábil do SICONFI e da consistência das declarações municipais.
 - Um bom resultado agregado pode esconder erros grandes em municípios específicos. Os maiores erros estão nas capitais e cidades de maior porte, e o site mostra o erro por faixa populacional.
 - As previsões são estimativas estatísticas, não valores oficiais.
-
-## Publicar no GitHub Pages
-
-1. Envie o repositório ao GitHub.
-2. Em **Settings → Pages**, escolha **Deploy from a branch**, branch `main` e pasta `/docs`. O GitHub Pages gratuito exige repositório público.
-3. O site ficará em `https://<usuario>.github.io/<repositorio>/` e abrirá o dashboard.
 
 ## Dados e fontes
 
@@ -110,4 +99,4 @@ Os dados são públicos e não contêm informações pessoais.
 
 ## Equipe
 
-Chrystian, Bruno e Fábio.
+Chrystian Sousa Claudino, Bruno Ribeiro e Fábio Daniel.
