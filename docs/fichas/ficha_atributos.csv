@@ -1,0 +1,5 @@
+﻿atributo,formula,fonte,hipotese,disponibilidade,uso,risco
+receita_real_lag1,"receita_real(t−1), em preços de 2025",base integrada (SICONFI + IPCA),persistência da arrecadação,conhecido ao final do exercício t−1,usado no modelo,"ausente para alguns municípios em 2022, 2024 e 2025; sem vazamento"
+receita_real_per_capita_lag1,receita_real(t−1) / populacao(t−1),"base integrada (SICONFI, IBGE, IPCA)",normaliza o porte do município,conhecido ao final de t−1,usado no modelo,população de 2023 é a do Censo 2022 repetida
+populacao_lag1,populacao(t−1),IBGE (Censo 2022; estimativas 2024–2025),escala demográfica,população de t−1 conhecida antes de t,usado no modelo,população de 2023 repete o Censo 2022
+variacao_receita_lag1,(receita_real(t−1) − receita_real(t−2)) / receita_real(t−2),base integrada,tendência recente,exige t−2,NÃO usado nesta versão,indisponível para 2023 na série 2022–2025; reavaliar com mais exercícios
