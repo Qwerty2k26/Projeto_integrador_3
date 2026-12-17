@@ -62,7 +62,7 @@ pytest -q tests                    # testes de integridade
 
 Para abrir o site localmente, abra `docs/dashboard.html` no navegador. O Chart.js está em `docs/vendor/`, então funciona sem internet.
 
-A avaliação de teste é executada uma única vez. Na primeira execução ela é registrada em `relatorios/avaliacao_teste.json`. Execuções seguintes reaproveitam esse registro. Refazê-la exige `python src/06_modelagem.py --forcar`, e isso deve ser justificado no relatório técnico.
+A avaliação de teste é executada uma única vez. Na primeira execução ela é registrada em `relatorios/avaliacao_teste.json`. Execuções seguintes reaproveitam esse registro. Refazê-la exige `python src/06_modelagem.py --forcar`.
 
 ## Metodologia (resumo)
 
