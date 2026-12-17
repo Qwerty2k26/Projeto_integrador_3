@@ -1,0 +1,58 @@
+[
+  {
+    "controle": "Linhas (223 municípios × 4 exercícios)",
+    "esperado": "892",
+    "obtido": "892",
+    "ok": true,
+    "critico": true
+  },
+  {
+    "controle": "Duplicatas em (cod_ibge, ano)",
+    "esperado": "0",
+    "obtido": "0",
+    "ok": true,
+    "critico": true
+  },
+  {
+    "controle": "Municípios distintos",
+    "esperado": "223",
+    "obtido": "223",
+    "ok": true,
+    "critico": true
+  },
+  {
+    "controle": "Códigos IBGE com 7 caracteres",
+    "esperado": "892",
+    "obtido": "892",
+    "ok": true,
+    "critico": true
+  },
+  {
+    "controle": "Exercícios cobertos",
+    "esperado": "2022 a 2025",
+    "obtido": "2022 a 2025",
+    "ok": true,
+    "critico": true
+  },
+  {
+    "controle": "Receitas negativas",
+    "esperado": "0",
+    "obtido": "0",
+    "ok": true,
+    "critico": true
+  },
+  {
+    "controle": "População não positiva",
+    "esperado": "0",
+    "obtido": "0",
+    "ok": true,
+    "critico": true
+  },
+  {
+    "controle": "Ausências de arrecadação (conjunto esperado)",
+    "esperado": "6 registros",
+    "obtido": "6 registros, os mesmos",
+    "ok": true,
+    "critico": true
+  }
+]

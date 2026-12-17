@@ -1,0 +1,41 @@
+{
+  "linhas_antes_da_remocao": {
+    "2022": 223,
+    "2023": 223,
+    "2024": 223,
+    "2025": 223
+  },
+  "linhas_apos_remocao": {
+    "2023": 222,
+    "2024": 222,
+    "2025": 218
+  },
+  "particoes": {
+    "desenvolvimento_treino": {
+      "linhas": 222,
+      "anos": [
+        2023
+      ]
+    },
+    "desenvolvimento_validacao": {
+      "linhas": 222,
+      "anos": [
+        2024
+      ]
+    },
+    "final_treino": {
+      "linhas": 444,
+      "anos": [
+        2023,
+        2024
+      ]
+    },
+    "teste_final": {
+      "linhas": 218,
+      "anos": [
+        2025
+      ]
+    }
+  },
+  "sha256_conjunto_teste": "8630497f08bcdf16e17b6d3965ea0ecdffa556705a4bd03724ffa95e1dd942be"
+}

@@ -1,0 +1,53 @@
+{
+  "teste_2025": {
+    "n": 218,
+    "MAE_modelo": {
+      "valor": 1023112.9793553316,
+      "IC95_bootstrap": [
+        623043.6884611644,
+        1603980.049815774
+      ]
+    },
+    "MAE_persistencia": {
+      "valor": 1272209.697403691,
+      "IC95_bootstrap": [
+        692536.192210748,
+        2172659.177388887
+      ]
+    },
+    "MAE_media_treino": {
+      "valor": 17021822.5112622,
+      "IC95_bootstrap": [
+        8799148.67908918,
+        31097692.907155093
+      ]
+    },
+    "diferenca_MAE_modelo_menos_persistencia": {
+      "valor": -249096.71804835938,
+      "IC95_bootstrap": [
+        -644232.4220745682,
+        34427.76904027917
+      ],
+      "leitura": "IC abaixo de zero indica que o modelo erra menos que a persistência"
+    },
+    "diebold_mariano_perda_absoluta": {
+      "estatistica": -1.4157374385822574,
+      "p_valor_bicaudal": 0.15685239259651151,
+      "leitura": "p < 0,05 indica diferença de erro não explicada pelo acaso"
+    },
+    "MAE_medio_da_receita_pct": 7.864869345886008,
+    "mediana_erro_percentual_modelo": 12.906362194467652,
+    "mediana_erro_percentual_persistencia": 14.964838177481557,
+    "receita_media_2025": 13008645.590412844,
+    "receita_mediana_2025": 2163326.9749999996
+  },
+  "validacao_exploratoria_2024": {
+    "observacao": "Calculado só no treino 2023 e na validação 2024. Não substitui o modelo oficial.",
+    "MAE": {
+      "Regressão linear (oficial)": 1262181.997960778,
+      "Log-linear (alvo em logaritmo)": 2271389.9814817044,
+      "Per capita (alvo dividido pela população)": 947636.9974860175
+    }
+  },
+  "bootstrap_reamostras": 5000
+}

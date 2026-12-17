@@ -1,0 +1,86 @@
+{
+  "modelo_escolhido": "Regressão linear",
+  "alvo": "receita_tributaria_real_2025",
+  "atributos": [
+    "receita_real_lag1",
+    "receita_real_per_capita_lag1",
+    "populacao_lag1"
+  ],
+  "semente": 42,
+  "metrica_principal": "MAE = média de |receita real − previsão|, em reais de 2025",
+  "versoes": {
+    "python": "3.12.3",
+    "sklearn": "1.9.1",
+    "pandas": "3.0.6",
+    "numpy": "2.5.4"
+  },
+  "validacao": [
+    {
+      "modelo": "Regressão linear",
+      "MAE": 1262181.997960778,
+      "RMSE": 3434059.3037039125,
+      "n": 222
+    },
+    {
+      "modelo": "Baseline: persistência",
+      "MAE": 1727707.5738169353,
+      "RMSE": 9118959.289025238,
+      "n": 222
+    },
+    {
+      "modelo": "Árvore (profundidade 4)",
+      "MAE": 2492703.9853206403,
+      "RMSE": 9437391.940577269,
+      "n": 222
+    },
+    {
+      "modelo": "Árvore (profundidade 3)",
+      "MAE": 3146170.5732371723,
+      "RMSE": 9869806.740076862,
+      "n": 222
+    },
+    {
+      "modelo": "Árvore (profundidade 2)",
+      "MAE": 4964545.136184033,
+      "RMSE": 15208081.494541964,
+      "n": 222
+    },
+    {
+      "modelo": "Random Forest",
+      "MAE": 11675803.890907198,
+      "RMSE": 71491882.57923914,
+      "n": 222
+    },
+    {
+      "modelo": "Baseline: média do treino",
+      "MAE": 15898032.693801455,
+      "RMSE": 85352200.4080551,
+      "n": 222
+    }
+  ],
+  "teste": {
+    "avaliado_em": "2026-12-10T10:33:36",
+    "modelo_escolhido": "Regressão linear",
+    "modelo": {
+      "MAE": 1023112.9793553316,
+      "RMSE": 3873257.112641075,
+      "n": 218
+    },
+    "baseline_media": {
+      "MAE": 17021822.5112622,
+      "RMSE": 91894907.72651553,
+      "n": 218
+    },
+    "baseline_persistencia": {
+      "MAE": 1272209.697403691,
+      "RMSE": 6004422.429897302,
+      "n": 218
+    },
+    "supera_media": true,
+    "supera_persistencia": true,
+    "limite_mae": 1727707.5738169353,
+    "criterio_limite": true,
+    "veredito": "APROVADO",
+    "limite_mae_regra": "persistencia_validacao"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "avaliado_em": "2026-12-10T10:33:36",
+  "modelo_escolhido": "Regressão linear",
+  "modelo": {
+    "MAE": 1023112.9793553316,
+    "RMSE": 3873257.112641075,
+    "n": 218
+  },
+  "baseline_media": {
+    "MAE": 17021822.5112622,
+    "RMSE": 91894907.72651553,
+    "n": 218
+  },
+  "baseline_persistencia": {
+    "MAE": 1272209.697403691,
+    "RMSE": 6004422.429897302,
+    "n": 218
+  },
+  "supera_media": true,
+  "supera_persistencia": true,
+  "limite_mae": 1727707.5738169353,
+  "criterio_limite": true,
+  "veredito": "APROVADO",
+  "limite_mae_regra": "persistencia_validacao"
+}
