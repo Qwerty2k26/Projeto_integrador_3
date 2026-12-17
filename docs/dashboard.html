@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arrecadação municipal · Paraíba</title>
+<style>
+:root{
+  --fundo:#f4f6fb;--cartao:#fff;--texto:#172033;--suave:#56627a;--borda:#dfe4ef;--grade:#e9edf5;
+  --prim:#1d5296;--prim-c:#e5eefb;--ouro:#a86508;--ouro-c:#fdf1db;--vermelho:#b23a26;
+  --c1:#1f5fa8;--c2:#d97706;--c3:#0f8f7a;--c4:#a8448f;--c5:#c2412d;--neutro:#94a0b8;--sobre:#fff;
+  --sombra:0 1px 2px rgba(23,32,51,.06),0 6px 18px rgba(23,32,51,.06);--raio:14px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--fundo:#0e1320;--cartao:#171e2e;--texto:#e8edf7;--suave:#a3aec4;--borda:#29334a;--grade:#222b3f;--prim:#6ea8ee;--prim-c:#1d2f4d;--ouro:#f5b14c;--ouro-c:#362a12;--vermelho:#ff8a75;--c1:#6ea8ee;--c2:#f5b14c;--c3:#45c4ab;--c4:#dd8ccc;--c5:#ff8a75;--neutro:#76819a;--sobre:#0e1320;}}
+:root[data-theme=dark]{--fundo:#0e1320;--cartao:#171e2e;--texto:#e8edf7;--suave:#a3aec4;--borda:#29334a;--grade:#222b3f;--prim:#6ea8ee;--prim-c:#1d2f4d;--ouro:#f5b14c;--ouro-c:#362a12;--vermelho:#ff8a75;--c1:#6ea8ee;--c2:#f5b14c;--c3:#45c4ab;--c4:#dd8ccc;--c5:#ff8a75;--neutro:#76819a;--sobre:#0e1320;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--texto);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.hero{background:linear-gradient(135deg,#14315c 0%,#1d5296 100%);color:#fff;padding:28px 16px 0}
+.wrap{max-width:1180px;margin:0 auto}
+.hero h1{margin:0 0 6px;font-size:1.65rem;letter-spacing:-.01em}
+.hero p{margin:0 0 18px;opacity:.9;max-width:760px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{background:rgba(255,255,255,.12);color:#fff;border:0;padding:10px 16px;font:inherit;cursor:pointer;border-radius:999px;transition:background .15s}
+.tabs button:hover{background:rgba(255,255,255,.22)}
+.tabs button[aria-selected=true]{background:var(--fundo);color:var(--texto);font-weight:650}
+.tabs button:focus-visible,select:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--ouro);outline-offset:2px}
+main{max-width:1180px;margin:0 auto;padding:22px 16px 8px}
+.painel[hidden]{display:none}
+.grade{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,470px),1fr))}
+.bloco{background:var(--cartao);border:1px solid var(--borda);border-radius:var(--raio);padding:18px;margin-bottom:18px;box-shadow:var(--sombra)}
+.grade .bloco{margin-bottom:0}
+h2{font-size:1.05rem;margin:0 0 4px;letter-spacing:-.005em}
+.suave{color:var(--suave);font-size:.88rem;margin:2px 0 12px}
+.kpis{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin-bottom:18px}
+.kpi{background:var(--cartao);border:1px solid var(--borda);border-top:4px solid var(--prim);border-radius:var(--raio);padding:14px 16px;box-shadow:var(--sombra)}
+.kpi.est{border-top-color:var(--ouro);background:var(--ouro-c)}
+.kpi.dest{border-top-color:var(--azul)}
+.kpi .r{font-size:.8rem;color:var(--suave);text-transform:uppercase;letter-spacing:.04em;font-weight:600}
+.kpi .v{font-size:1.6rem;font-weight:700;margin:2px 0;letter-spacing:-.01em}
+.kpi .n{font-size:.82rem;color:var(--suave)}
+.graf{position:relative;height:300px}.graf.alto{height:380px}
+.ctrl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0 12px}
+select,input[type=search],input[type=text]{font:inherit;padding:8px 11px;border:1px solid var(--borda);border-radius:10px;background:var(--cartao);color:var(--texto)}
+.btn{font:inherit;padding:8px 14px;border:1px solid var(--prim);background:var(--prim);color:var(--sobre);border-radius:10px;cursor:pointer}
+.btn.fantasma{background:transparent;color:var(--prim)}
+.btn:hover{filter:brightness(1.06)}
+.seg{display:inline-flex;border:1px solid var(--borda);border-radius:10px;overflow:hidden}
+.seg button{font:inherit;padding:7px 12px;border:0;background:transparent;color:var(--suave);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--prim);color:var(--sobre)}
+.aviso{background:var(--ouro-c);color:var(--texto);border-left:4px solid var(--ouro);border-radius:10px;padding:12px 14px;margin:6px 0 12px;font-size:.93rem}
+.aviso.ok{background:var(--prim-c);border-left-color:var(--prim)}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{text-align:right;padding:8px 10px;border-bottom:1px solid var(--borda);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--suave);font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:.03em}
+th button{all:unset;cursor:pointer}
+tr.dest td{background:var(--ouro-c)}
+td.neg{color:var(--vermelho)}td.pos{color:var(--prim)}
+.ok{color:var(--prim);font-weight:650}.mal{color:var(--vermelho);font-weight:650}
+ul{padding-left:20px;margin:6px 0}
+li{margin:4px 0}
+#tema{float:right;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:999px;padding:6px 12px;font:inherit;cursor:pointer}
+.alta{max-height:520px;overflow:auto}.alta th{position:sticky;top:0;background:var(--cartao)}
+select{max-width:100%}
+/* seleção de municípios */
+.seletor{display:grid;grid-template-columns:minmax(240px,320px) 1fr;gap:18px}
+@media (max-width:760px){.seletor{grid-template-columns:1fr}}
+.lista-box{border:1px solid var(--borda);border-radius:12px;overflow:hidden;background:var(--cartao)}
+.lista-topo{padding:10px;border-bottom:1px solid var(--borda);display:grid;gap:8px}
+.lista-topo input{width:100%}
+.lista{max-height:330px;overflow:auto;padding:4px}
+.item{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:8px;cursor:pointer;font-size:.92rem}
+.item:hover{background:var(--grade)}
+.item.on{background:var(--prim-c)}
+.item.dis{opacity:.45;cursor:not-allowed}
+.item input{accent-color:var(--prim);margin:0}
+.item span{flex:1}
+.item small{color:var(--suave);font-size:.8rem;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;min-height:34px;margin-bottom:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--prim-c);color:var(--texto);border-radius:999px;padding:5px 6px 5px 12px;font-size:.88rem}
+.chip button{border:0;background:var(--cartao);color:var(--texto);width:22px;height:22px;border-radius:50%;cursor:pointer;line-height:1}
+.vazio{color:var(--suave);font-size:.9rem;padding:8px 0}
+#t-expl th,#t-expl td{white-space:normal}
+footer{max-width:1180px;margin:0 auto;padding:10px 16px 30px;color:var(--suave);font-size:.84rem}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <button type="button" id="tema">Alternar tema</button>
+  <h1>Arrecadação tributária municipal · Paraíba</h1>
+  <p>Receita tributária própria dos 223 municípios, em reais de 2025, e o desempenho do modelo de previsão para 2025.</p>
+  <nav class="tabs" role="tablist" aria-label="Seções do painel">
+    <button role="tab" data-aba="geral" aria-selected="true">Visão geral</button>
+    <button role="tab" data-aba="mun" aria-selected="false">Municípios</button>
+    <button role="tab" data-aba="mod" aria-selected="false">Modelo</button>
+    <button role="tab" data-aba="dados" aria-selected="false">Dados e limitações</button>
+  </nav>
+</div></header>
+
+<main>
+<!-- ===================== VISÃO GERAL ===================== -->
+<div class="painel" id="geral">
+  <div class="kpis" id="kpis"></div>
+  <div class="grade">
+    <section class="bloco"><h2>Receita total do estado</h2>
+      <p class="suave">Soma dos municípios com valor informado em cada ano. O número de municípios varia por ano, então os totais não são comparáveis diretamente. A barra de 2026 é uma estimativa experimental.</p>
+      <div class="graf"><canvas id="g-total" role="img" aria-label="Receita total por ano, 2022 a 2026"></canvas></div></section>
+    <section class="bloco"><h2>Ranking dos municípios</h2>
+      <p class="suave">Os 10 primeiros pela medida escolhida.</p>
+      <div class="ctrl">
+        <label>Ano <select id="r-ano"></select></label>
+        <label>Medida <select id="r-med"><option value="total">Receita total</option><option value="pc">Receita por habitante</option></select></label>
+        <label>Ordem <select id="r-ord"><option value="d">Maiores</option><option value="a">Menores</option></select></label>
+      </div>
+      <div class="graf"><canvas id="g-rank" role="img" aria-label="Ranking de municípios"></canvas></div></section>
+  </div>
+  <section class="bloco" style="margin-top:18px"><h2>Porte e arrecadação por habitante (2025)</h2>
+    <p class="suave">Cada ponto é um município, colorido pela faixa populacional. Eixos em escala logarítmica. Clique em um ponto ou escolha na lista para destacar até 5 municípios.</p>
+    <div class="ctrl">
+      <label>Município <select id="disp-sel"></select></label>
+      <label>Faixa <select id="disp-faixa"><option value="">Todas</option></select></label>
+      <button type="button" class="btn fantasma" id="disp-limpar">Limpar seleção</button>
+    </div>
+    <div class="chips" id="disp-chips" aria-live="polite"></div>
+    <div class="graf alto"><canvas id="g-disp" role="img" aria-label="População versus receita por habitante"></canvas></div></section>
+</div>
+
+<!-- ===================== MUNICÍPIOS ===================== -->
+<div class="painel" id="mun" hidden>
+  <section class="bloco"><h2>Comparar municípios</h2>
+    <p class="suave">Marque até 5 municípios na lista. O gráfico mostra a receita de cada um no período escolhido.</p>
+    <div class="seletor">
+      <div>
+        <div class="lista-box">
+          <div class="lista-topo">
+            <input type="search" id="lista-busca" placeholder="Buscar município..." aria-label="Buscar município na lista">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+              <span class="suave" id="lista-contagem" style="margin:0"></span>
+              <button class="btn fantasma" id="lista-limpar" style="padding:5px 10px">Limpar</button>
+            </div>
+          </div>
+          <div class="lista" id="lista" role="group" aria-label="Lista de municípios"></div>
+        </div>
+      </div>
+      <div>
+        <div class="chips" id="chips" aria-live="polite"></div>
+        <div class="ctrl">
+          <div class="seg" role="group" aria-label="Período">
+            <button type="button" data-serie="real" aria-pressed="true">Real · 2022 a 2025</button>
+            <button type="button" data-serie="nominal" aria-pressed="false">Nominal · 2018 a 2025</button>
+          </div>
+          <label id="idx-rotulo"><input type="checkbox" id="idx"> Indexar 2022 = 100</label>
+        </div>
+        <p class="suave" id="nota-serie"></p>
+        <div class="graf"><canvas id="g-comp" role="img" aria-label="Comparação da receita entre municípios escolhidos"></canvas></div>
+        <p class="vazio" id="vazio-comp" hidden>Escolha ao menos um município na lista para ver o gráfico.</p>
+      </div>
+    </div>
+  </section>
+  <section class="bloco" style="margin-top:18px"><h2>Todos os municípios</h2>
+    <p class="suave">Clique no cabeçalho para ordenar. Os valores são de 2025, em reais de 2025.</p>
+    <div class="ctrl">
+      <input type="search" id="busca" placeholder="Filtrar por nome" aria-label="Filtrar tabela por nome">
+      <button class="btn" id="csv">Baixar CSV</button>
+      <span class="suave" id="cont"></span>
+    </div>
+    <div class="tw alta"><table><thead><tr id="cab"></tr></thead><tbody id="corpo"></tbody></table></div></section>
+</div>
+
+<!-- ===================== MODELO ===================== -->
+<div class="painel" id="mod" hidden>
+  <section class="bloco"><h2>Resultado no teste de 2025</h2>
+    <div class="aviso" id="ver"></div>
+    <p class="suave">Avaliação em 2025, ano que não foi usado para escolher o modelo. O erro médio (MAE) é a média do erro absoluto, em reais de 2025. Entre colchetes, o intervalo de 95% obtido por bootstrap com 5.000 reamostras de municípios.</p>
+    <div class="kpis" id="kmod"></div>
+    <div class="aviso" id="dm"></div></section>
+  <div class="grade">
+    <section class="bloco"><h2>Erro médio no teste (MAE)</h2>
+      <p class="suave">A média do treino fica fora do gráfico por ser cerca de 13 vezes maior. Ela está na tabela ao lado.</p>
+      <div class="graf"><canvas id="g-teste" role="img" aria-label="MAE do modelo e da persistência no teste"></canvas></div>
+      <div class="tw"><table><thead><tr><th>Estimativa</th><th>MAE</th><th>RMSE</th></tr></thead><tbody id="t-teste"></tbody></table></div></section>
+    <section class="bloco"><h2>Modelos na validação (2024)</h2>
+      <p class="suave">O modelo foi escolhido aqui, e não no teste.</p>
+      <div class="graf"><canvas id="g-val" role="img" aria-label="MAE dos modelos na validação"></canvas></div></section>
+    <section class="bloco"><h2>Variantes exploradas na validação</h2>
+      <p class="suave" id="expl-nota"></p>
+      <div class="tw"><table><thead><tr><th>Variante</th><th>MAE na validação</th><th>Diferença vs oficial</th></tr></thead><tbody id="t-expl"></tbody></table></div></section>
+    <section class="bloco"><h2>Erro por porte do município</h2>
+      <div class="graf"><canvas id="g-faixa" role="img" aria-label="MAE por faixa populacional"></canvas></div>
+      <div class="tw"><table><thead><tr><th>Faixa</th><th>Municípios</th><th>MAE</th><th>Mediana do erro %</th></tr></thead><tbody id="t-faixa"></tbody></table></div></section>
+    <section class="bloco"><h2>Onde o modelo mais erra (2025)</h2>
+      <p class="suave" id="conc"></p>
+      <p class="suave">Erro = real − previsto. Positivo: o município arrecadou mais que o previsto.</p>
+      <div class="tw"><table><thead><tr><th>Município</th><th>Real</th><th>Previsto</th><th>Erro</th></tr></thead><tbody id="t-erros"></tbody></table></div></section>
+  </div>
+</div>
+
+<!-- ===================== DADOS ===================== -->
+<div class="painel" id="dados" hidden>
+  <div class="grade">
+    <section class="bloco"><h2>Controles de qualidade</h2><div class="tw"><table><thead><tr><th>Controle</th><th>Esperado</th><th>Obtido</th><th>Situação</th></tr></thead><tbody id="t-ctrl"></tbody></table></div></section>
+    <section class="bloco"><h2>Limitações</h2><ul id="lim"></ul>
+      <h2 style="margin-top:16px">Fontes</h2>
+      <p class="suave">SICONFI/Tesouro Nacional (DCA Anexo I-C, receita tributária realizada). IBGE SIDRA: população (tabelas 6579 e 4709) e IPCA (tabela 1737). Valores corrigidos pelo IPCA médio anual para reais de 2025.</p>
+      <p class="suave" id="gerado"></p></section>
+  </div>
+</div>
+</main>
+<footer class="wrap">Projeto Integrador III · UEPB · Equipe 3. As previsões são estimativas estatísticas, não valores oficiais.</footer>
+
+<script src="dados.js"></script>
+<script src="vendor/chart.umd.js"></script>
+<script>
+(function(){
+"use strict";
+const D=window.DADOS, M=D.municipios;
+const ANOS=[2022,2023,2024,2025], ANOS_NOM=[2018,2019,2020,2021,2022,2023,2024,2025];
+const SEL_MAX=5;
+const PAL=[];
+const brl=new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL",notation:"compact",maximumFractionDigits:2});
+const brlF=new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0});
+const nint=new Intl.NumberFormat("pt-BR"),n1=new Intl.NumberFormat("pt-BR",{maximumFractionDigits:1}),n3=new Intl.NumberFormat("pt-BR",{maximumFractionDigits:3});
+const nul=v=>v===null||v===undefined||Number.isNaN(v);
+const fm=v=>nul(v)?"sem dado":brl.format(v), fi=v=>nul(v)?"sem dado":nint.format(Math.round(v));
+const $=id=>document.getElementById(id);
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const hh=(m,a)=>m.historico.find(x=>x.ano===a)||{};
+const pc=(m,a)=>{const h=hh(m,a);return nul(h.receita_real)||!h.populacao?null:h.receita_real/h.populacao};
+const soma=a=>a.reduce((s,v)=>nul(v)?s:s+v,0);
+const sorted=[...M].sort((a,b)=>a.nome.localeCompare(b.nome,"pt-BR"));
+const porCod=new Map(M.map(m=>[m.cod,m]));
+const charts={};
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const temChart=()=>typeof Chart!=="undefined";
+function paleta(){[1,2,3,4,5].forEach((n,i)=>PAL[i]=css("--c"+n))}
+function cfg(){Chart.defaults.color=css("--suave");Chart.defaults.borderColor=css("--grade");Chart.defaults.font.family="system-ui,sans-serif"}
+function mk(id,conf){if(!temChart())return null;if(charts[id])charts[id].destroy();cfg();charts[id]=new Chart($(id),conf);return charts[id]}
+const opMoeda={ticks:{callback:v=>brl.format(v)}};
+const logTick=(v,fmt)=>{const m=v/Math.pow(10,Math.floor(Math.log10(v)+1e-9));return[1,2,5].some(k=>Math.abs(m-k)<1e-4)?fmt(v):null};
+if(!temChart()){document.querySelectorAll("canvas").forEach(c=>{c.parentElement.innerHTML='<p class="suave">Gráfico indisponível: a biblioteca não carregou. Os números continuam nas tabelas e cartões.</p>'})}
+
+/* ---------- navegação ---------- */
+const iniciadas={};
+const inits={geral:geral,mun:municipios,mod:modelo,dados:dados};
+function aba(id){
+  document.querySelectorAll(".painel").forEach(p=>p.hidden=p.id!==id);
+  document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.aba===id));
+  try{history.replaceState(null,"","#"+id)}catch(e){}
+  if(!iniciadas[id]){iniciadas[id]=true;inits[id]();}
+}
+document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>aba(b.dataset.aba)));
+
+/* ---------- Visão geral ---------- */
+function geral(){
+  const tot=ANOS.map(a=>soma(M.map(m=>hh(m,a).receita_real)));
+  const t26=soma(M.map(m=>m.previsao_2026));
+  const pan=M.filter(m=>!nul(hh(m,2022).receita_real)&&!nul(hh(m,2025).receita_real));
+  const cresc=(soma(pan.map(m=>hh(m,2025).receita_real))/soma(pan.map(m=>hh(m,2022).receita_real))-1)*100;
+  const com25=M.filter(m=>!nul(hh(m,2025).receita_real));
+  const pop25=soma(com25.map(m=>hh(m,2025).populacao));
+  $("kpis").innerHTML=
+   `<div class="kpi"><div class="r">Receita total em 2025</div><div class="v">${fm(tot[3])}</div><div class="n">reais de 2025 · ${com25.length} municípios com dado</div></div>
+    <div class="kpi dest"><div class="r">Variação real 2022 a 2025</div><div class="v">${cresc>=0?"+":""}${n1.format(cresc)}%</div><div class="n">${pan.length} municípios com dado nos dois anos, já descontada a inflação</div></div>
+    <div class="kpi"><div class="r">Receita por habitante, 2025</div><div class="v">${brlF.format(tot[3]/pop25)}</div><div class="n">média do estado, com a população dos municípios que informaram</div></div>
+    <div class="kpi est"><div class="r">Estimativa para 2026</div><div class="v">${fm(t26)}</div><div class="n">experimental, não oficial</div></div>`;
+  mk("g-total",{type:"bar",data:{labels:["2022","2023","2024","2025","2026 (estim.)"],datasets:[{data:[...tot,t26],backgroundColor:[PAL[0],PAL[0],PAL[0],PAL[0],PAL[1]+"80"],borderRadius:6}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>fm(c.parsed.y)}}},scales:{y:{...opMoeda,beginAtZero:true}}}});
+  $("r-ano").innerHTML=ANOS.slice().reverse().map(a=>`<option>${a}</option>`).join("");
+  ["r-ano","r-med","r-ord"].forEach(i=>$(i).addEventListener("change",ranking));
+  ranking();
+  $("disp-faixa").innerHTML+=FAIXAS.map((f,i)=>`<option value="${i}">${f.nome}</option>`).join("");
+  $("disp-sel").innerHTML='<option value="">Escolher…</option>'+FAIXAS.map(f=>`<optgroup label="${f.nome}">`+sorted.filter(m=>{const p=hh(m,2025).populacao;return pc(m,2025)>0&&f.f(p)}).map(m=>`<option value="${m.cod}">${m.nome}</option>`).join("")+"</optgroup>").join("");
+  $("disp-sel").addEventListener("change",e=>{if(e.target.value)marcar(e.target.value,true);e.target.value=""});
+  $("disp-faixa").addEventListener("change",dispersao);
+  $("disp-limpar").addEventListener("click",()=>{marcados=[];dispersao()});
+  $("disp-chips").addEventListener("click",e=>{const c=e.target.dataset.cod;if(c)marcar(c)});
+  dispersao();
+}
+function ranking(){
+  const a=+$("r-ano").value,med=$("r-med").value,dec=$("r-ord").value==="d";
+  const v=m=>med==="total"?hh(m,a).receita_real:pc(m,a);
+  const L=M.filter(m=>!nul(v(m))).sort((x,y)=>dec?v(y)-v(x):v(x)-v(y)).slice(0,10);
+  mk("g-rank",{type:"bar",data:{labels:L.map(m=>m.nome),datasets:[{data:L.map(v),backgroundColor:PAL[0],borderRadius:6}]},
+    options:{indexAxis:"y",responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>med==="total"?fm(c.parsed.x):brlF.format(c.parsed.x)+" por hab."}}},scales:{x:{...opMoeda}}}});
+}
+const FAIXAS=[["Até 10 mil hab.",0,1e4],["10 a 20 mil",1e4,2e4],["20 a 50 mil",2e4,5e4],["50 a 100 mil",5e4,1e5],["Acima de 100 mil",1e5,Infinity]].map(([nome,de,ate])=>({nome,f:x=>x>de&&x<=ate}));
+let marcados=[];
+function marcar(cod,soAdicionar){
+  if(marcados.includes(cod)){if(!soAdicionar)marcados=marcados.filter(c=>c!==cod)}
+  else marcados=[...marcados,cod].slice(-SEL_MAX);
+  dispersao();
+}
+function dispersao(){
+  const fx=$("disp-faixa").value;
+  const pts=M.map(m=>{const h=hh(m,2025);return{x:h.populacao,y:pc(m,2025),r:h.receita_real,n:m.nome,cod:m.cod}}).filter(p=>p.x>0&&p.y>0);
+  const destaque=pts.filter(p=>marcados.includes(p.cod));
+  $("disp-chips").innerHTML=destaque.map(p=>`<span class="chip">${p.n}: ${brlF.format(p.y)}/hab.<button type="button" data-cod="${p.cod}" aria-label="Remover ${p.n}">×</button></span>`).join("");
+  const ds=FAIXAS.map((f,i)=>({label:f.nome,data:pts.filter(p=>f.f(p.x)&&(fx===""||+fx===i)),backgroundColor:PAL[i]+(destaque.length?"40":"cc"),borderColor:css("--cartao"),borderWidth:1,pointRadius:5,pointHoverRadius:8,pointHitRadius:8}));
+  if(destaque.length)ds.unshift({label:"Selecionados",data:destaque,backgroundColor:css("--texto"),borderColor:css("--cartao"),borderWidth:2,pointRadius:9,pointHoverRadius:11});
+  mk("g-disp",{type:"scatter",data:{datasets:ds},options:{responsive:true,maintainAspectRatio:false,
+    onClick:(e,els,ch)=>{if(!els.length)return;const p=ch.data.datasets[els[0].datasetIndex].data[els[0].index];setTimeout(()=>marcar(p.cod))},
+    plugins:{legend:{position:"bottom",labels:{usePointStyle:true,boxWidth:8}},
+      tooltip:{callbacks:{label:c=>`${c.raw.n}: ${nint.format(c.raw.x)} hab. · ${brlF.format(c.raw.y)}/hab. (total ${fm(c.raw.r)})`}}},
+    scales:{x:{type:"logarithmic",title:{display:true,text:"População (escala log)"},ticks:{maxRotation:0,callback:v=>logTick(v,val=>nint.format(val))}},
+            y:{type:"logarithmic",title:{display:true,text:"Receita por habitante, R$ (escala log)"},ticks:{callback:v=>logTick(v,val=>brlF.format(val))}}}}});
+}
+
+/* ---------- Municípios ---------- */
+let escolhidos=[],serie="real",indexar=false,linhas=[],ord={k:"nome",d:1};
+const COLS=[["nome","Município"],["pop","População 2025"],["rec","Receita 2025"],["pcap","Por habitante"],["p25","Previsto 2025"],["e25","Erro 2025 %"],["p26","Estim. 2026"]];
+function municipios(){
+  escolhidos=[...M].sort((a,b)=>(hh(b,2025).receita_real||0)-(hh(a,2025).receita_real||0)).slice(0,3).map(m=>m.cod);
+  $("lista-busca").addEventListener("input",renderLista);
+  $("lista").addEventListener("change",e=>{
+    if(e.target.type!=="checkbox")return;
+    const cod=e.target.value;
+    if(e.target.checked){if(escolhidos.length<SEL_MAX&&!escolhidos.includes(cod))escolhidos.push(cod)}
+    else escolhidos=escolhidos.filter(c=>c!==cod);
+    atualizarSelecao();
+  });
+  $("lista-limpar").addEventListener("click",()=>{escolhidos=[];atualizarSelecao()});
+  $("chips").addEventListener("click",e=>{const cod=e.target.dataset.cod;if(!cod)return;escolhidos=escolhidos.filter(c=>c!==cod);atualizarSelecao()});
+  document.querySelectorAll("[data-serie]").forEach(b=>b.addEventListener("click",()=>{
+    serie=b.dataset.serie;
+    document.querySelectorAll("[data-serie]").forEach(x=>x.setAttribute("aria-pressed",x===b));
+    $("idx").disabled=serie==="nominal";
+    if(serie==="nominal"){indexar=false;$("idx").checked=false}
+    comparar();
+  }));
+  $("idx").addEventListener("change",e=>{indexar=e.target.checked;comparar()});
+  $("busca").addEventListener("input",tabela);
+  $("csv").addEventListener("click",baixar);
+  $("cab").innerHTML=COLS.map(([k,t])=>`<th scope="col"><button data-k="${k}">${t}</button></th>`).join("");
+  $("cab").addEventListener("click",e=>{const k=e.target.dataset.k;if(!k)return;ord=ord.k===k?{k,d:-ord.d}:{k,d:k==="nome"?1:-1};tabela()});
+  linhas=M.map(m=>{const r=hh(m,2025);return{nome:m.nome,cod:m.cod,pop:r.populacao,rec:r.receita_real,pcap:pc(m,2025),p25:m.previsao_2025,
+    e25:(!nul(m.erro_2025)&&r.receita_real)?m.erro_2025/r.receita_real*100:null,p26:m.previsao_2026}});
+  atualizarSelecao();
+  tabela();
+}
+function renderLista(){
+  const q=norm($("lista-busca").value.trim());
+  const L=sorted.filter(m=>norm(m.nome).includes(q));
+  $("lista").innerHTML=L.map(m=>{
+    const on=escolhidos.includes(m.cod),dis=!on&&escolhidos.length>=SEL_MAX;
+    return `<label class="item${on?" on":""}${dis?" dis":""}"><input type="checkbox" value="${m.cod}"${on?" checked":""}${dis?" disabled":""}><span>${m.nome}</span><small>${fm(hh(m,2025).receita_real)}</small></label>`;
+  }).join("")||'<p class="vazio" style="padding:10px">Nenhum município encontrado.</p>';
+  $("lista-contagem").textContent=`${escolhidos.length} de ${SEL_MAX} escolhidos`;
+}
+function renderChips(){
+  $("chips").innerHTML=escolhidos.length?escolhidos.map(c=>`<span class="chip">${porCod.get(c).nome}<button type="button" data-cod="${c}" aria-label="Remover ${porCod.get(c).nome}">×</button></span>`).join(""):'<span class="vazio">Nenhum município escolhido.</span>';
+}
+function atualizarSelecao(){renderLista();renderChips();comparar()}
+function valorSerie(m,a){
+  if(serie==="real")return hh(m,a).receita_real;
+  if(a<=2021){const h=(m.historico_nominal_anterior||[]).find(x=>x.ano===a);return h?h.receita_nominal:null}
+  return hh(m,a).receita_nominal;
+}
+function comparar(){
+  const anos=serie==="real"?ANOS:ANOS_NOM;
+  const sel=escolhidos.map(c=>porCod.get(c)).filter(Boolean);
+  $("nota-serie").textContent=serie==="real"
+    ? "Valores corrigidos pelo IPCA para reais de 2025. Indexar mostra a trajetória de cidades de tamanhos muito diferentes."
+    : "Valores nominais, sem correção pela inflação. Para 2018 a 2021 a base não traz IPCA nem população, então não há valor real. Use para ver a tendência bruta.";
+  $("vazio-comp").hidden=sel.length>0;
+  if(!temChart())return;
+  if(!sel.length){if(charts["g-comp"]){charts["g-comp"].destroy();delete charts["g-comp"]}return}
+  mk("g-comp",{type:"line",data:{labels:anos.map(String),datasets:sel.map((m,i)=>{
+    const s=anos.map(a=>valorSerie(m,a)),b=s[0];
+    return{label:m.nome,data:indexar?s.map(v=>nul(v)||!b?null:v/b*100):s,borderColor:PAL[i],backgroundColor:PAL[i],tension:.25,pointRadius:4,borderWidth:2.5,spanGaps:false}})},
+    options:{responsive:true,maintainAspectRatio:false,interaction:{mode:"index",intersect:false},
+      plugins:{legend:{position:"bottom"},tooltip:{callbacks:{label:c=>c.dataset.label+": "+(indexar?n1.format(c.parsed.y):fm(c.parsed.y))}}},
+      scales:{y:indexar?{title:{display:true,text:"Índice (2022 = 100)"}}:{...opMoeda}}}});
+}
+function tabela(){
+  const q=norm($("busca").value.trim());
+  const L=linhas.filter(l=>norm(l.nome).includes(q)).sort((a,b)=>{
+    const x=a[ord.k],y=b[ord.k];if(nul(x))return 1;if(nul(y))return -1;
+    return(ord.k==="nome"?x.localeCompare(y,"pt-BR"):x-y)*ord.d});
+  $("cont").textContent=L.length+" de "+linhas.length+" municípios";
+  $("corpo").innerHTML=L.map(l=>{const marc=escolhidos.includes(l.cod)?' class="dest"':"";return`<tr${marc}><td>${l.nome}</td><td>${fi(l.pop)}</td><td>${fm(l.rec)}</td><td>${nul(l.pcap)?"sem dado":brlF.format(l.pcap)}</td><td>${fm(l.p25)}</td><td >${nul(l.e25)?"sem dado":(l.e25>0?"+":"")+n1.format(l.e25)+"%"}</td><td>${fm(l.p26)}</td></tr>`}).join("");
+}
+function baixar(){
+  const cab=COLS.map(c=>c[1]).join(";");
+  const rows=linhas.map(l=>COLS.map(([k])=>nul(l[k])?"":(k==="nome"?'"'+l[k]+'"':String(l[k]).replace(".",","))).join(";"));
+  const b=new Blob(["\ufeff"+[cab,...rows].join("\n")],{type:"text/csv;charset=utf-8"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="arrecadacao_pb_municipios.csv";a.click();URL.revokeObjectURL(a.href);
+}
+
+/* ---------- Modelo ---------- */
+function modelo(){
+  const av=D.avaliacao_teste,m=av.modelo,pe=av.baseline_persistencia,me=av.baseline_media,inc=D.incerteza.teste_2025;
+  const aprovado=av.veredito.startsWith("APROVADO");
+  $("ver").className="aviso"+(aprovado?" ok":"");
+  $("ver").innerHTML=`<strong>Veredito: ${av.veredito}</strong><br>${aprovado?"O modelo errou menos que as duas linhas de base no teste":"O modelo não atendeu a todos os critérios"}${av.limite_mae?`. Erro médio de ${fm(m.MAE)}, para um limite de ${fm(av.limite_mae)} (erro da persistência na validação de 2024).`:"."}`;
+  const ic=(x)=>`[${fm(x[0])} a ${fm(x[1])}]`;
+  $("kmod").innerHTML=
+   `<div class="kpi"><div class="r">MAE do modelo</div><div class="v">${fm(m.MAE)}</div><div class="n">IC 95% ${ic(inc.MAE_modelo.IC95_bootstrap)} · ${m.n} municípios</div></div>
+    <div class="kpi"><div class="r">MAE da persistência</div><div class="v">${fm(pe.MAE)}</div><div class="n">IC 95% ${ic(inc.MAE_persistencia.IC95_bootstrap)} · repete o ano anterior</div></div>
+    <div class="kpi est"><div class="r">Erro do modelo como % da média</div><div class="v">${n1.format(inc.MAE_medio_da_receita_pct)}%</div><div class="n">mediana do erro percentual: ${n1.format(inc.mediana_erro_percentual_modelo)}% (persistência: ${n1.format(inc.mediana_erro_percentual_persistencia)}%)</div></div>`;
+  const dif=inc.diferenca_MAE_modelo_menos_persistencia,dmv=inc.diebold_mariano_perda_absoluta,sig=dmv.p_valor_bicaudal<0.05;
+  $("dm").className="aviso"+(sig?" ok":"");
+  $("dm").innerHTML=`<strong>Modelo × persistência:</strong> a diferença de erro é de ${fm(dif.valor)} (IC 95% ${ic(dif.IC95_bootstrap)}). Teste Diebold-Mariano: p = ${n3.format(dmv.p_valor_bicaudal)}. ${sig?"A diferença é estatisticamente significativa a 5%.":"<strong>A diferença não é estatisticamente significativa a 5%:</strong> o intervalo cruza zero, com só 2 anos de treino. O modelo tem erro menor, mas o teste não permite afirmar que a melhora é real."}`;
+  $("t-teste").innerHTML=[["Modelo ("+D.modelo+")",m],["Persistência",pe],["Média do treino",me]].map(([n,x])=>`<tr><td>${n}</td><td>${fm(x.MAE)}</td><td>${fm(x.RMSE)}</td></tr>`).join("");
+  $("t-faixa").innerHTML=D.faixas_populacionais.map(f=>`<tr><td>${f.faixa}</td><td>${f.municipios}</td><td>${fm(f.MAE)}</td><td>${nul(f.mediana_erro_percentual)?"sem dado":n1.format(f.mediana_erro_percentual)+"%"}</td></tr>`).join("");
+  const E=M.filter(x=>!nul(x.erro_2025)).sort((a,b)=>Math.abs(b.erro_2025)-Math.abs(a.erro_2025));
+  const totE=soma(E.map(x=>Math.abs(x.erro_2025))),top5=soma(E.slice(0,5).map(x=>Math.abs(x.erro_2025)));
+  $("conc").textContent=`Os 5 maiores erros somam ${n1.format(top5/totE*100)}% de todo o erro absoluto, em ${E.length} municípios. O MAE agregado é puxado pelas cidades grandes.`;
+  $("t-erros").innerHTML=E.slice(0,10).map(x=>{const r=hh(x,2025).receita_real;return`<tr><td>${x.nome}</td><td>${fm(r)}</td><td>${fm(x.previsao_2025)}</td><td >${x.erro_2025>0?"+":""}${fm(x.erro_2025)}</td></tr>`}).join("");
+  // variantes exploratórias
+  const oficial=D.exploratorio.find(e=>e.variante.includes("oficial"));
+  $("expl-nota").textContent="Testadas só na validação (2024), com o mesmo treino de 2023. Nenhuma foi usada no teste. Trocar o modelo oficial por uma delas exige reavaliar o teste, com justificativa documentada.";
+  $("t-expl").innerHTML=D.exploratorio.map(e=>{const d=(e.MAE_validacao/oficial.MAE_validacao-1)*100;return`<tr${e.variante.includes("oficial")?' class="dest"':""}><td>${e.variante}</td><td>${fm(e.MAE_validacao)}</td><td class="${d<0?"pos":d>0?"neg":""}">${e.variante.includes("oficial")?"referência":(d>0?"+":"")+n1.format(d)+"%"}</td></tr>`}).join("");
+  if(!temChart())return;
+  const bar=(id,labels,data,horiz,cores)=>mk(id,{type:"bar",data:{labels,datasets:[{data,backgroundColor:cores||PAL[0],borderRadius:6}]},options:{indexAxis:horiz?"y":"x",responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>fm(horiz?c.parsed.x:c.parsed.y)}}},scales:{[horiz?"x":"y"]:{...opMoeda,beginAtZero:true}}}});
+  bar("g-teste",["Modelo","Persistência"],[m.MAE,pe.MAE],false,[PAL[0],css("--neutro")]);
+  const v=D.validacao.filter(x=>!x.modelo.startsWith("Baseline: média"));
+  bar("g-val",v.map(x=>x.modelo.replace("Baseline: ","Base: ")),v.map(x=>x.MAE),true,v.map(x=>x.modelo.startsWith("Baseline")?css("--neutro"):PAL[0]));
+  bar("g-faixa",D.faixas_populacionais.map(f=>f.faixa),D.faixas_populacionais.map(f=>f.MAE),false,[PAL[2]]);
+}
+
+/* ---------- Dados e limitações ---------- */
+function dados(){
+  $("t-ctrl").innerHTML=D.controles.map(c=>`<tr><td>${c.controle}</td><td>${c.esperado}</td><td>${c.obtido}</td><td class="${c.ok?"ok":"mal"}">${c.ok?"OK":"Falhou"}</td></tr>`).join("");
+  $("lim").innerHTML=D.limitacoes.map(t=>`<li>${t}</li>`).join("");
+  $("gerado").textContent="Dados gerados em "+D.gerado_em.replace("T"," ")+".";
+}
+const claroEscuro=()=>getComputedStyle(document.documentElement).getPropertyValue("--sobre").trim()!=="#fff";
+function redesenhar(){
+  paleta();if(!temChart())return;
+  const atual=document.querySelector(".painel:not([hidden])").id;
+  Object.keys(charts).forEach(k=>{charts[k].destroy();delete charts[k]});
+  Object.keys(iniciadas).forEach(k=>delete iniciadas[k]);
+  location.hash=atual;location.reload();
+}
+$("tema").addEventListener("click",()=>{const t=claroEscuro()?"light":"dark";try{localStorage.setItem("tema",t)}catch(e){}document.documentElement.dataset.theme=t;redesenhar()});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",redesenhar);
+document.querySelector(".tabs").addEventListener("keydown",e=>{
+  if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;
+  const b=[...document.querySelectorAll(".tabs button")],i=(b.indexOf(e.target)+(e.key==="ArrowRight"?1:b.length-1))%b.length;b[i].focus();b[i].click();
+});
+try{const t=localStorage.getItem("tema");if(t)document.documentElement.dataset.theme=t}catch(e){}
+paleta();
+aba(inits[location.hash.slice(1)]?location.hash.slice(1):"geral");
+})();
+</script>
+</body>
+</html>
