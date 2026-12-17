@@ -1,0 +1,17 @@
+# Gerados pelo pipeline (reproduzíveis com python src/run_pipeline.py)
+dados/tratado/*.csv
+dados/features/*.csv
+dados/split/*.csv
+dados/coleta/*.csv
+modelos/*.joblib
+
+# Ambiente e cache
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Sistema
+.DS_Store
+Thumbs.db
