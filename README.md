@@ -106,7 +106,7 @@ Os dados são públicos e não contêm informações pessoais.
 
 ## Uso de IA generativa
 
-*A equipe deve preencher: onde e como a IA foi usada em cada etapa (código, escrita, revisão), conforme as regras da disciplina.*
+- Tivemos ajuda do claudecode para correções em códigos para linguagens da qual não temos conhecimentos prático bastante, além de nos ajudar em pesquisas e ideias para melhorias do nosso projeto.
 
 ## Equipe
 
