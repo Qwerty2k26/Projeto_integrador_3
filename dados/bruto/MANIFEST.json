@@ -1,0 +1,42 @@
+{
+  "executado_em": "2026-12-17T15:28:06",
+  "arquivos": {
+    "base_integrada_PI3Atualizada_2000_2025.csv": {
+      "sha256": "6c6177d55dda2f5e70668e8df82153026ea78ff75c8e867c0fafa342aa3b645f",
+      "bytes": 274818
+    },
+    "base_integrada_PI3Atualizada.csv": {
+      "sha256": "46156ca09f7745a0df1e9d490cde0acc9cd59596d45819a87df9f62c8e9002f7",
+      "bytes": 130575
+    },
+    "base_integrada_PI3ATualizada.xlsx": {
+      "sha256": "42a289814ad825d786147771078be7d52acc8c99b1c560888059712038982bf4",
+      "bytes": 142290
+    }
+  },
+  "base_nova": {
+    "linhas": 5798,
+    "anos": [
+      2000,
+      2025
+    ],
+    "receita_nominal_disponivel_desde": 2018,
+    "populacao_e_ipca_desde": 2022,
+    "colunas": [
+      "cod_ibge",
+      "municipio",
+      "ano",
+      "receita_tributaria",
+      "populacao",
+      "fonte_populacao",
+      "ipca_medio",
+      "fator_correcao",
+      "receita_tributaria_real_2025"
+    ]
+  },
+  "base_anterior": {
+    "linhas": 1338,
+    "divergencias_csv_x_xlsx": 0
+  },
+  "registros_anteriores_preservados_na_base_nova": 1338
+}
