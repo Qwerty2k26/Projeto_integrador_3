@@ -4,8 +4,6 @@ Projeto Integrador III · Tecnologia em Ciência de Dados · UEPB · Equipe 3 (C
 
 Previsão da receita tributária própria dos 223 municípios paraibanos, em reais de 2025, com um site público para consulta por município.
 
-**Site:** `docs/dashboard.html` (publicado pelo GitHub Pages; `docs/index.html` redireciona para ele). Veja "Publicar no GitHub Pages" no fim deste arquivo.
-
 ## Resultado atual
 
 | Item | Situação |
