@@ -1,1 +1,19 @@
+name: Testes e pipeline
 
+on:
+  push:
+  pull_request:
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt pytest
+      - name: Executar pipeline do dado bruto ao site
+        run: python src/run_pipeline.py
+      - name: Testes de integridade
+        run: pytest -q test
