@@ -115,13 +115,3 @@ Os dados são públicos e não contêm informações pessoais.
 ## Equipe
 
 Chrystian Sousa Claudino, Bruno Ribeiro e Fábio Daniel.
-
-## Publicar no GitHub Pages
-
-1. No repositório, vá em **Settings → Pages**.
-2. Em **Source**, escolha **Deploy from a branch**.
-3. Em **Branch**, escolha `main` e a pasta `/docs`. Clique em **Save**.
-4. Espere 1 a 2 minutos. O endereço aparece no topo da página, no formato `https://<usuario>.github.io/<repositorio>/`.
-5. Abra o endereço numa aba anônima para confirmar que o painel carrega.
-
-O repositório precisa ser público para o Pages gratuito funcionar.
