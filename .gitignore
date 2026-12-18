@@ -1,9 +1,9 @@
-# Gerados pelo pipeline (reproduzíveis com python src/run_pipeline.py)
+# Gerados pelo pipeline (reproduzíveis com python src/run_pipeline.py).
+# O modelo treinado (modelos/modelo_final.joblib) é versionado de propósito.
 dados/tratado/*.csv
 dados/features/*.csv
 dados/split/*.csv
 dados/coleta/*.csv
-modelos/*.joblib
 
 # Ambiente e cache
 .venv/
